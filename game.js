@@ -223,7 +223,7 @@
   thumbs(); setLen(save.holes === 18 ? 18 : 9); racks(); $('grid').onclick = e => { const b = e.target.closest('[data-h]'); if (b) open(newG('practice', 1, +b.dataset.h)); };
 
   // ---- keep a round going if the page is republished while someone is playing
-  const hot = window.claude?.hot, boot = d => { if (d?.G?.list) { const over = d.G.over; open(d.G); D3?.skip(); if (over) { card(G.k >= MAX, cur(), G.p === G.n - 1, G.mode === 'round' && G.h === G.list.length - 1 && G.p === G.n - 1); G.over = true; } else { const k = d.k; tee(d.ball); G.k = k; hud(); } } };
+  const hot = window.claude?.hot, boot = d => { if (d?.G?.list) { $('splash')?.remove(); const over = d.G.over; open(d.G); D3?.skip(); if (over) { card(G.k >= MAX, cur(), G.p === G.n - 1, G.mode === 'round' && G.h === G.list.length - 1 && G.p === G.n - 1); G.over = true; } else { const k = d.k; tee(d.ball); G.k = k; hud(); } } };
   hot?.snapshot(() => ({ G, k: G?.k, ball: G && W ? (W.mode === 'rest' ? [W.x, W.y] : W.from) : null }));
   hot?.ready ? hot.ready(boot) : boot(hot?.data);
   globalThis.__pier = { get W() { return W; }, get G() { return G; }, get D3() { return D3; }, aim, save, skip: s => { for (let t = 0; t < s && G; t += .02) sim(.02); } }; // for tests

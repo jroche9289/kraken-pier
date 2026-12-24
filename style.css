@@ -62,3 +62,16 @@ dialog{border:0;border-radius:20px;padding:26px;width:min(720px,calc(100vw - 24p
 .stage{flex:1}#shopb span{display:none}.bar button:not(#views *),.low button{flex:none;width:100%;padding:6px;font-size:14px}.who{flex:none}.who b,#strokes{font-size:16px}#strokes{padding:8px;white-space:normal;text-align:center;width:100%}#hint{flex:none;font-size:14px;text-align:center}
 dialog{padding:14px 20px;max-height:calc(100% - 16px)}dialog h2{font-size:24px}dialog p{margin:4px 0 8px}th,td{padding:4px}.acts{margin-top:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* splash screen: plain CSS, so it always clears itself even if a script fails */
+#splash{position:fixed;inset:0;z-index:20;background:var(--deep);cursor:pointer;overflow:hidden;clip-path:circle(150% at 50% 63%);animation:iris .65s 2.75s cubic-bezier(.6,0,.8,.4) forwards}
+#splash.skip{animation:gone .25s forwards}#splash svg{width:100%;height:100%;display:block}#splash text{font-family:var(--show)}
+#splash p{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));margin:0;text-align:center;font-size:15px;font-weight:700}
+#splash .sun{animation:rise 1s cubic-bezier(.2,.8,.3,1) both}#splash .arm{animation:surge .9s .15s cubic-bezier(.2,1.3,.4,1) both}#splash .two{animation-delay:.3s}
+#splash .name{transform-origin:400px 320px;animation:pop .55s .45s cubic-bezier(.2,1.6,.4,1) both}#splash .flag{transform-origin:400px 512px;animation:pop .4s .75s cubic-bezier(.2,1.6,.4,1) both}
+#splash .bx{animation:across 1.35s 1s linear both}#splash .by{animation:bounce 1.35s 1s both}
+@keyframes iris{from{clip-path:circle(90% at 50% 63%)}99%{clip-path:circle(0 at 50% 63%);visibility:visible}to{clip-path:circle(0 at 50% 63%);visibility:hidden}}@keyframes gone{to{opacity:0;visibility:hidden}}
+@keyframes rise{from{transform:translateY(190px)}}@keyframes surge{from{transform:translateY(520px)}}@keyframes pop{from{transform:scale(0)}}
+@keyframes across{from{transform:translateX(-128px)}85%,to{transform:none}}
+@keyframes bounce{0%{transform:translateY(-560px);animation-timing-function:ease-in}28%{transform:translateY(6px);animation-timing-function:ease-out}45%{transform:translateY(-78px);animation-timing-function:ease-in}62%{transform:translateY(6px);animation-timing-function:ease-out}72%{transform:translateY(-22px);animation-timing-function:ease-in}85%{transform:translateY(4px);animation-timing-function:ease-in}to{transform:translateY(40px)}}
+@media(max-height:500px){#splash p{text-align:right;right:calc(18px + env(safe-area-inset-right,0px))}}
+@media(prefers-reduced-motion:reduce){#splash *{animation:none!important}#splash .by{display:none}#splash{animation:gone .3s 1.4s forwards}}
