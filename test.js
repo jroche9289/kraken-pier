@@ -7,6 +7,14 @@ let bad = 0;
   const w = G.makeWorld(h); w.x = 315; w.mode = 'roll'; for (let i = 0; i < 1200; i++) G.step(w);
   if (Math.abs(o.gx - num) > .01 || w.x > 260) { bad++; console.log('slope check failed', o.gx, num, w.x); } }
 const pick = process.argv.slice(2).map(Number);
+// the course of the day: no repeats, and a fresh front nine every day
+if (!pick.length) for (let d = 20000; d < 20400; d++) {
+  const a = courseFor(d).map(x => x.id), b = courseFor(d + 1).map(x => x.id);
+  if (new Set(a).size !== HOLES.length || a.slice(0, 9).some(x => b.slice(0, 9).includes(x)) || JSON.stringify(courseFor(d)) !== JSON.stringify(courseFor(d))) { bad++; console.log('daily course failed', d); break; }
+}
+// mirrored holes must be exact mirrors
+HOLES.forEach((h, i) => { const m = holeFor(i, true); for (let k = 0; k < 200; k++) { const x = 60 + k * 4.4, y = 70 + k * 37 % 460; if (Math.abs(G.ground(h, x, y) - G.ground(m, x, 600 - y)) > .001) { bad++; console.log('mirror failed', h.name); break; } }
+  const p = G.makeWorld(h), q = G.makeWorld(m); G.shoot(p, .3, .6); G.shoot(q, -.3, .6); for (let k = 0; k < 480; k++) { G.step(p); G.step(q); } if (Math.hypot(p.x - q.x, p.y - 600 + q.y) > .5) { bad++; console.log('mirror roll failed', h.name, p.x - q.x, p.y - 600 + q.y); } });
 HOLES.forEach((h, hi) => {
   if (pick.length && !pick.includes(hi + 1)) return;
   // walking distance to the cup, on a coarse grid

@@ -31,10 +31,11 @@
 
   // Moving things are circles and capsules whose position depends only on time.
   function moverShapes(m, t) {
-    if (m.k === 'crab') {
+    if (m.a) {
       const w = Math.PI * 2 / m.period / 1.4, a = w * t + m.phase * 6.283, u = .5 - .5 * Math.cos(a), du = .5 * Math.sin(a) * w;
       const dx = m.b[0] - m.a[0], dy = m.b[1] - m.a[1], x = m.a[0] + dx * u, y = m.a[1] + dy * u;
-      return [{ ax: x, ay: y, bx: x, by: y, r: m.r, e: .8, vx: dx * du, vy: dy * du, w: 0, cx: x, cy: y }];
+      const [hx, hy] = m.half || [0, 0];
+      return [{ ax: x - hx, ay: y - hy, bx: x + hx, by: y + hy, r: m.r, e: .8, kick: m.k === 'jelly' ? 330 : 0, vx: dx * du, vy: dy * du, w: 0, cx: x, cy: y }];
     }
     const out = [{ ax: m.x, ay: m.y, bx: m.x, by: m.y, r: m.r0, e: .7, vx: 0, vy: 0, w: 0, cx: m.x, cy: m.y }];
     for (let i = 0; i < m.n; i++) {

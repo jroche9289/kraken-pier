@@ -108,6 +108,13 @@
     for (const s of [-6, 6]) { disc(g, s, -r * .62, 5, C.white); disc(g, s + 1, -r * .66, 2.4, C.ink); }
     g.restore();
   }
+  function log(g, c, half) {
+    g.lineCap = 'round'; const line = (dx, dy, w, col) => { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(c.ax + dx, c.ay + dy); g.lineTo(c.bx + dx, c.by + dy); g.stroke(); };
+    line(7, 9, 24, 'rgba(6,60,40,.38)'); line(0, 0, 24, C.pile); line(half[0] ? 0 : -2, half[0] ? -2 : 0, 15, '#a5672f'); disc(g, c.ax, c.ay, 7, '#e3b47d'); disc(g, c.bx, c.by, 7, '#e3b47d');
+  }
+  function jelly(g, x, y, r, t) {
+    const k = r + Math.sin(t * 5) * 1.5; disc(g, x + 7, y + 10, k, 'rgba(6,60,40,.35)'); disc(g, x, y, k, '#ff7ec1'); disc(g, x, y, k * .72, '#ffa9d8'); g.fillStyle = '#ff7ec1'; for (let i = 0; i < 4; i++) disc(g, x + Math.cos(i * TAU / 4 + t) * k * .36, y + Math.sin(i * TAU / 4 + t) * k * .36, k * .2, '#ff5aae'); disc(g, x - k * .35, y - k * .45, k * .14, '#fff');
+  }
   function mill(g, m, t) {
     for (const sh of [1, 0]) for (let i = 0; i < m.n; i++) {
       g.save(); g.translate(m.x + sh * 9, m.y + sh * 13); g.rotate(m.spin * t + i * TAU / m.n);
@@ -133,10 +140,10 @@
     };
     arm(9, 'rgba(6,60,40,.35)', m.w); disc(g, m.x + 9, m.y + 13, m.r0, 'rgba(6,60,40,.35)');
     arm(0, '#8f3fb0', m.w);
-    disc(g, m.x, m.y, m.r0, '#8f3fb0'); disc(g, m.x - 7, m.y - 9, m.r0 * .76, '#a955c9'); disc(g, m.x - 18, m.y - 28, 9, '#c987e0');
-    const a = Math.atan2(ball.y - m.y, ball.x - m.x), blink = t % 4 < .14;
-    for (const s of [-21, 21]) { g.beginPath(); g.ellipse(m.x + s, m.y + 4, 14, blink ? 2 : 16, 0, 0, TAU); g.fillStyle = C.white; g.fill(); if (!blink) disc(g, m.x + s + Math.cos(a) * 6, m.y + 4 + Math.sin(a) * 7, 7, C.ink); }
-    g.strokeStyle = C.ink; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.arc(m.x, m.y + 24, 11, .3, Math.PI - .3); g.stroke();
+    disc(g, m.x, m.y, m.r0, '#8f3fb0'); disc(g, m.x - m.r0 * .12, m.y - m.r0 * .15, m.r0 * .76, '#a955c9'); disc(g, m.x - m.r0 * .3, m.y - m.r0 * .48, m.r0 * .15, '#c987e0');
+    const z = m.r0 / 58, a = Math.atan2(ball.y - m.y, ball.x - m.x), blink = t % 4 < .14;
+    g.save(); g.translate(m.x, m.y); g.scale(z, z); for (const s of [-21, 21]) { g.beginPath(); g.ellipse(s, 4, 14, blink ? 2 : 16, 0, 0, TAU); g.fillStyle = C.white; g.fill(); if (!blink) disc(g, s + Math.cos(a) * 6, 4 + Math.sin(a) * 7, 7, C.ink); }
+    g.strokeStyle = C.ink; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.arc(0, 24, 11, .3, Math.PI - .3); g.stroke(); g.restore();
   }
 
   // s: {world, ball, aim:{ang,p,show}, fx, pulses, color}
@@ -174,7 +181,7 @@
       g.save(); g.translate(w.x, w.y); g.rotate(ang); const b = -16 - p * 34; g.fillStyle = 'rgba(8,48,58,.3)'; g.fillRect(b - 6, -10, 11, 30); g.fillStyle = '#dfe7e6'; g.fillRect(b - 9, -15, 10, 30); g.fillStyle = C.red; g.fillRect(b - 9, -4, 10, 8); g.restore();
     } else if (w.mode === 'rest') { const k = (t * .8) % 1; g.strokeStyle = `rgba(255,255,255,${.7 - k * .7})`; g.lineWidth = 3; g.beginPath(); g.arc(w.x, w.y, 11 + k * 20, 0, TAU); g.stroke(); }
     if (w.mode === 'rest' || w.mode === 'roll') { disc(g, w.x + 4, w.y + 6, BALL, 'rgba(6,50,40,.4)'); disc(g, w.x, w.y, BALL, s.color || '#fff'); disc(g, w.x + 2, w.y + 2.5, BALL * .62, 'rgba(8,48,58,.12)'); disc(g, w.x - 3, w.y - 3, 2.4, '#fff'); }
-    for (const m of h.movers || []) { if (m.k === 'crab') { const c = moverShapes(m, t)[0]; crab(g, c.ax, c.ay, m.r, t); } else if (m.k === 'mill') mill(g, m, t); else kraken(g, m, t, w); }
+    for (const m of h.movers || []) { if (m.k === 'crab') { const c = moverShapes(m, t)[0]; crab(g, c.ax, c.ay, m.r, t); } else if (m.k === 'log') log(g, moverShapes(m, t)[0], m.half); else if (m.k === 'jelly') { const c = moverShapes(m, t)[0]; jelly(g, c.ax, c.ay, m.r, t); } else if (m.k === 'mill') mill(g, m, t); else kraken(g, m, t, w); }
     // flag, always upright on screen
     const [cx, cy] = h.cup; g.save(); g.translate(cx, cy); if (v.rot) g.rotate(Math.PI / 2); g.strokeStyle = 'rgba(6,60,40,.35)'; g.lineWidth = 4; g.beginPath(); g.moveTo(0, 0); g.lineTo(30, 22); g.stroke(); g.strokeStyle = C.white; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -66); g.stroke();
     const f = Math.sin(t * 4) * 4; g.fillStyle = C.red; g.beginPath(); g.moveTo(1, -66); g.quadraticCurveTo(20, -66 + f, 42, -53 + f); g.quadraticCurveTo(20, -46 + f, 1, -40); g.fill(); g.restore();

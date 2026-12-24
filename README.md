@@ -1,6 +1,6 @@
 # seaside-golf
 
-Kraken Pier: nine holes of 3D mini golf in the browser, for mouse, trackpad and iPhone.
+Kraken Pier: 3D mini golf in the browser, for mouse, trackpad and iPhone. A new 9 or 18 hole course every day, drawn from 24 holes.
 
 Play it at https://jroche9289.github.io/seaside-golf/
 
