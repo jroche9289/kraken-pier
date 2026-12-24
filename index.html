@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Kraken Pier Mini Golf</title>
+<meta name="description" content="Free 3D mini golf in your browser. Nine holes on a seaside pier with real slopes, crabs, whirlpools and a kraken. Play with a mouse, trackpad or iPhone.">
+<meta property="og:type" content="website"><meta property="og:title" content="Kraken Pier Mini Golf">
+<meta property="og:description" content="Nine holes of 3D mini golf over deep water. Free, in your browser.">
+<meta property="og:url" content="https://jroche9289.github.io/seaside-golf/"><link rel="canonical" href="https://jroche9289.github.io/seaside-golf/">
+<meta property="og:image" content="https://jroche9289.github.io/seaside-golf/preview.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="site.webmanifest">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffc58f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kraken Pier">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div id="site">
+<header class="hero">
+  <svg id="poster" viewBox="0 0 1200 700" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"></svg>
+  <nav><a href="#top" class="logo">Kraken Pier</a><span><a href="#holes">Holes</a><a href="#putters">Putters</a><a href="#controls" class="wide">How to putt</a><a href="#putters" class="purse"><svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#d9921a"/><circle cx="12" cy="11" r="10" fill="#ffcc33"/><circle cx="12" cy="11" r="6.5" fill="none" stroke="#d9921a" stroke-width="2"/></svg><b class="coins">0</b></a></span></nav>
+  <div class="copy" id="top">
+    <h1>Nine holes over deep water</h1>
+    <p>3D mini golf on a pier, with real hills, crabs, whirlpools and one very large resident.</p>
+    <form id="start">
+      <fieldset class="pick desk"><legend>What are you playing with?</legend>
+        <label><input type="radio" name="ctl" value="mouse" id="ctl-mouse" checked><svg viewBox="0 0 48 48"><rect x="13" y="5" width="22" height="38" rx="11"/><path d="M24 5v13M13 20h22"/></svg><b>Mouse</b><small>Drag back, let go</small></label>
+        <label><input type="radio" name="ctl" value="trackpad" id="ctl-trackpad"><svg viewBox="0 0 48 48"><rect x="5" y="9" width="38" height="30" rx="5"/><path d="M19 17v13m-4-4 4 4 4-4M30 17v13m-4-4 4 4 4-4"/></svg><b>Trackpad</b><small>Point, slide, tap</small></label>
+      </fieldset>
+      <div class="pick touch"><b>Drag down anywhere, then let go to putt</b><small>Works upright or sideways.</small></div>
+      <fieldset class="num"><legend>Players</legend>
+        <label><input type="radio" name="np" id="np1" value="1" checked><b>1</b></label><label><input type="radio" name="np" id="np2" value="2"><b>2</b></label><label><input type="radio" name="np" id="np3" value="3"><b>3</b></label><label><input type="radio" name="np" id="np4" value="4"><b>4</b></label>
+      </fieldset>
+      <button class="go">Play nine holes</button>
+    </form>
+  </div>
+</header>
+<main>
+  <section id="holes" class="band"><h2>Pick a hole to practise</h2><p id="best"></p><div id="grid"></div></section>
+  <section id="putters" class="band shop"><h2>Putters</h2><p>You have <svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#d9921a"/><circle cx="12" cy="11" r="10" fill="#ffcc33"/><circle cx="12" cy="11" r="6.5" fill="none" stroke="#d9921a" stroke-width="2"/></svg> <b class="coins">0</b> coins. Fewer strokes pay more.</p><div class="rack"></div>
+    <h3>What a hole pays</h3><ul class="pay"><li><b>60</b>hole in one</li><li><b>40</b>eagle or better</li><li><b>25</b>birdie</li><li><b>15</b>par</li><li><b>8</b>bogey</li><li><b>4</b>double bogey</li><li><b>+10</b>for beating your own best</li></ul></section>
+  <section id="controls" class="band sand"><h2>How to putt</h2>
+    <div class="two">
+      <div><h3>With a mouse</h3><ol><li>Press anywhere and drag down to pull the putter back. Further means harder.</li><li>Drag sideways to turn. In the Flag and Sky views, drag away from the target like a slingshot.</li><li>Let go to putt. Press Escape or slide back up to cancel.</li></ol></div>
+      <div><h3>With a finger</h3><ol><li>Touch anywhere on the course, so your thumb never covers the ball.</li><li>Drag down for power and sideways to turn.</li><li>Lift to putt, or slide back up to where you started to cancel.</li></ol></div>
+      <div><h3>With a trackpad</h3><ol><li>Move the pointer left or right to turn, or slide two fingers sideways. No holding needed.</li><li>Slide two fingers down for more power, up for less.</li><li>Tap to putt. If the slide feels backwards, press Flip slide during play.</li></ol></div>
+    </div>
+    <dl><div><dt>Hills</dt><dd>White arrows point downhill. The ball speeds up, slows and curves with the slope, and the dotted line shows how.</dd></div><div><dt>Five views</dt><dd>Chase, Golfer, Ball, Flag and Sky. Press C to switch, or 1 to 5.</dd></div><div><dt>Water and drains</dt><dd>One extra stroke, and the ball goes back to where you hit it.</dd></div><div><dt>Moving things</dt><dd>They can knock a resting ball. That costs nothing, and sometimes helps.</dd></div><div><dt>Ten strokes</dt><dd>The most you can take on a hole. After that you pick up and move on.</dd></div><div><dt>Keyboard</dt><dd>Left and right aim, up and down set power, space putts.</dd></div></dl>
+  </section>
+</main>
+<footer class="band"><b class="logo">Kraken Pier</b><p>Best scores are kept in this browser only.</p><a href="#top">Back to the first tee</a></footer>
+</div>
+
+<div id="game" hidden>
+  <div class="bar"><button id="quit">Leave</button><div class="who"><b id="hname"></b><span id="hsub"></span></div><output id="strokes"></output></div>
+  <div class="stage"><canvas id="cv" tabindex="0" aria-label="Mini golf course. Arrow keys aim and set power, space putts."></canvas><div id="views" role="group" aria-label="Camera view"></div><div id="power" hidden><i></i></div></div>
+  <div class="bar low"><p id="hint"></p><button id="shopb"><svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#d9921a"/><circle cx="12" cy="11" r="10" fill="#ffcc33"/><circle cx="12" cy="11" r="6.5" fill="none" stroke="#d9921a" stroke-width="2"/></svg><b class="coins">0</b><span>Putters</span></button><button id="flip">Flip slide</button><button id="ctl" title="Switch between mouse and trackpad"></button><button id="redo">Restart hole</button><button id="snd"></button></div>
+</div>
+<dialog id="card"><h2 id="ct"></h2><p id="cp"></p><p id="earn"></p><div class="scroll"><table id="tb"></table></div><div class="acts"><button id="alt"></button><button id="next" class="go"></button></div></dialog>
+<dialog id="shop"><h2>Putters</h2><p>You have <svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#d9921a"/><circle cx="12" cy="11" r="10" fill="#ffcc33"/><circle cx="12" cy="11" r="6.5" fill="none" stroke="#d9921a" stroke-width="2"/></svg> <b class="coins">0</b> coins. Fewer strokes pay more.</p><div class="rack"></div><div class="acts"><button id="shopx">Back to the hole</button></div></dialog>
+<script src="courses.js"></script><script src="physics.js"></script><script src="render.js"></script><script src="audio.js"></script><script src="poster.js"></script><script src="putters.js"></script>
+<script src="three.min.js"></script><script src="scene3d.js"></script><script src="game.js"></script>
+</body></html>
