@@ -1,4 +1,4 @@
-# Wait, How? video studio
+# Nuts & How video studio
 
 Makes 1080x1920 narrated 3D explainers. No paid services.
 
