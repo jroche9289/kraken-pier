@@ -133,6 +133,6 @@ export default k => {
     }
   };
   const taps = []; for (let i = 0; i < 22; i++) taps.push(['brick', tShift + i * (tWide - tShift + 2.5) / 22, .5 + rand(i) * .4]);
-  show.sfx = [['bell', .2, .8], ['swish', tDown, 1], ['wood', at(1, 'huge'), 1], ['wood', at(1, 'huge') + .4, 1], ['wood', at(1, 'wooden') + .3, 1], ['wood', at(1, 'hold'), 1], ['rumble', tDrop - .4, 1.1], ['swish', tThey, .8], ['brick', L[3] + .9, 1], ['brick', at(3, 'more'), 1], ['brick', at(3, 'wet') - .1, 1], ['rumble', at(3, 'slide') - .1, .5], ['brick', tUp + .7, 1.3], ['brick', L[5] + 1.3, 1], ['brick', tPinch - .1, 1.2], ...taps, ['swish', L[8], 1], ['bell', at(8, 'look') + .5, 1], ['bell', L[9] + .6, .6]]; show.bed = 'wind';
+  show.sfx = [['bell', .2, .8], ['swish', tDown, 1], ['wood', at(1, 'huge'), 1], ['wood', at(1, 'huge') + .4, 1], ['wood', at(1, 'wooden') + .3, 1], ['wood', at(1, 'hold'), 1], ['rumble', tDrop - .4, 1.1], ['swish', tThey, .8], ['brick', L[3] + .9, 1], ['brick', at(3, 'more'), 1], ['brick', at(3, 'wet') - .1, 1], ['rumble', at(3, 'slide') - .1, .5], ['brick', tUp + .7, 1.3], ['brick', L[5] + 1.3, 1], ['brick', tPinch - .1, 1.2], ...taps, ['swish', L[8], 1], ['bell', at(8, 'look') + .5, 1], ['bell', L[9] + .6, .6]];
   return show;
 };

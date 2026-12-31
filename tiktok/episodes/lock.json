@@ -1,4 +1,4 @@
-{"id":"lock","series":"How it works","title":"What your key is actually doing","lines":[
+{"id":"lock","bed":"room","series":"How it works","title":"What your key is actually doing","lines":[
 "Your key isn't pushing anything open. It's lifting five tiny pins to exactly the right height.",
 "Cut a lock in half, and here's what's inside. A barrel that wants to turn, and a row of pins that won't let it.",
 "Each pin is actually two pins, stacked. A spring pushes them down, so the top one sits right across the gap. Barrel, jammed.",

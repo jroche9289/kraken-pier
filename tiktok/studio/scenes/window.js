@@ -81,5 +81,5 @@ export default k => {
     label('cracked', [0, 1.95, oz], a(tCrack, L[6]), { dx: -120, dy: -230, bg: '#ff5a3c', ink: '#fff' }); label('holding', [0, 1.95, mz], a(at(5, 'middle'), L[6]), { dx: 150, dy: -330, bg: '#ffd32a' });
     label('frost ring', [.5, HY + .5, 0], a(at(6, 'frost'), L[7]), { dx: 160, dy: -230 }); label('hi', [0, HY, .1], a(at(7, 'hi') - .1, k.dur + 1), { dx: 190, dy: 130, bg: '#ffd32a', size: 56 });
   };
-  return { scene, update, titleEnd: 3.4, sfx: [['swish', 1.2, .6], ['swish', L[1] + .1, 1], ['click', at(1, 'scratch'), 1], ['click', at(1, 'two'), 1], ['swish', L[2] + .2, .7], ['clunk', at(2, 'pushes'), .8], ['click', at(3, 'outer'), 1], ['click', at(3, 'middle'), 1], ['hiss', tHole, 1], ['crack', tCrack, 1.2], ['clunk', at(5, 'middle'), 1], ['ding', at(6, 'frost'), .5], ['ding', at(7, 'hi'), .7]], bed: 'plane' };
+  return { scene, update, titleEnd: 3.4, sfx: [['swish', 1.2, .6], ['swish', L[1] + .1, 1], ['click', at(1, 'scratch'), 1], ['click', at(1, 'two'), 1], ['swish', L[2] + .2, .7], ['clunk', at(2, 'pushes'), .8], ['click', at(3, 'outer'), 1], ['click', at(3, 'middle'), 1], ['hiss', tHole, 1], ['crack', tCrack, 1.2], ['clunk', at(5, 'middle'), 1], ['ding', at(6, 'frost'), .5], ['ding', at(7, 'hi'), .7]] };
 };

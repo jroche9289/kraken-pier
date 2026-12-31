@@ -29,7 +29,7 @@ v, sr = sf.read(f"{B}/{e}.wav"); v = resample_poly(v, SR, sr); n = len(v)
 meta = json.load(open(f"{B}/{e}.sfx.json")); fx = np.zeros(n+SR*5)
 for name, t, vol in meta["sfx"]:
     s = FX[name](); i = max(0, int(t*SR)); fx[i:i+len(s)] += s*vol
-t = np.arange(n)/SR; bed = {"room": lambda: bp(noise(n/SR+.01)[:n], 80, 400)*.05, "plane": lambda: bp(noise(n/SR+.01)[:n], 60, 700)*.16 + .03*np.sin(2*np.pi*94*t), "wind": lambda: bp(noise(n/SR+.01)[:n], 200, 900)*.10*(1+.6*np.sin(2*np.pi*t/6.5))}[meta["bed"]]()
+t = np.arange(n)/SR; bed = {"room": lambda: bp(noise(n/SR+.01)[:n], 80, 400)*.05, "plane": lambda: bp(noise(n/SR+.01)[:n], 60, 700)*.16 + .03*np.sin(2*np.pi*94*t), "wind": lambda: bp(noise(n/SR+.01)[:n], 200, 900)*.10*(1+.6*np.sin(2*np.pi*t/6.5))}[json.load(open(f"{root}/episodes/{e}.json"))["bed"]]()
 fade = np.minimum(1, np.minimum(t/.3, (n/SR-t)/.4))
 mix = v/np.abs(v).max()*.8 + fx[:n]*.2 + bed*fade*.5
 sf.write(f"{B}/{e}.mix.wav", np.clip(mix/np.abs(mix).max()*.95, -1, 1), SR)
