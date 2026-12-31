@@ -68,7 +68,7 @@ export default k => {
       if (t > tCrack && i % 3 === 0) { const q = ((t - tCrack) * .8 + rand(i)) % 1; x = 0; y = mix(HY, .3, q); z = mix(mz, oz - 2.2, q); s *= 1 - q * .5; } else if (t > tCrack + .1) s = 0;
       put(leak, i, x, y, z, s); }
     dots.instanceMatrix.needsUpdate = leak.instanceMatrix.needsUpdate = thin.instanceMatrix.needsUpdate = true;
-    const onOuter = t > at(3, 'outer') && t < at(3, 'middle') || t > at(4, 'only') - .2 && t < at(5, 'middle'), push = t > at(2, 'pushes') - .1 && t < L[6] && !(t > L[4] - .1 && t < at(4, 'only') - .2);
+    const onOuter = t > at(3, 'outer') && t < L[4] || t > at(4, 'only') - .2 && t < at(5, 'middle'), push = t > at(2, 'pushes') - .1 && t < L[6] && !(t > L[4] - .1 && t < at(4, 'only') - .2);
     const z = onOuter ? oz + .14 : t < L[3] ? sz + .16 : mz + .14; arrows.forEach((a, i) => { a.visible = push && side; a.position.z = z + .12 + .12 * Math.sin(t * 8); a.scale.setScalar(onOuter || t >= L[3] ? .62 : 1); a.position.x = -1.45; });
     // labels
     const a = (s, e) => ramp(t, s, s + .2) * (1 - ramp(t, e - .2, e));
