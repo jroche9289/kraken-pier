@@ -1,0 +1,38 @@
+{
+ "id": "jail",
+ "bed": "wind",
+ "series": "POV",
+ "title": "POV: the worst cell in town saves your life",
+ "caption": "Worst night of his life, or the luckiest? 🌋 True story, dramatized. #pov #history #volcano #learnontiktok",
+ "lines": [
+  "P.O.V. You got in a fight last night, so they threw you in the worst cell in town. It's about to save your life.",
+  "It's May eighth, nineteen oh two, in Saint-Pierre, on the island of Martinique. You're in solitary. Thick stone walls, half buried in the ground.",
+  "You're waiting for breakfast. Then, the light goes out.",
+  "Hot air bursts through the grating, full of ash. It burns. You get as far from the door as you can.",
+  "And then it's quiet. You shout. Nobody answers.",
+  "What you can't see is the volcano above the town. Mount Pelée has just sent a cloud of burning gas and ash straight through it.",
+  "Around thirty thousand people are gone. In minutes.",
+  "You shout for days. You have burns, and almost nothing to drink.",
+  "Then, voices. Rescuers are digging through the ruins, and they've heard you, under their feet.",
+  "Your name is Ludger Sylbaris. Almost nobody else in the city lived. The cell is still standing today.",
+  "So was that the worst night of your life? Or the luckiest?"
+ ],
+ "shots": [
+  "A heavy door slams on you. One small square of light.",
+  "Look round: stone, stone, stone, grating.",
+  "The square of light turns grey, then black.",
+  "Orange glow. Scramble to the back wall.",
+  "Ash settles on your hands.",
+  "Cut outside. The cloud pours down the slope to the sea.",
+  "The harbor, still and grey. No figures.",
+  "The square of light: day, night, day, night.",
+  "Dust falls. A hand breaks into the light.",
+  "Climb out. Look back at the little stone hut in the ruins.",
+  "Hold on the open cell door."
+ ],
+ "show": {
+  "P.O.V.": "POV.",
+  "eighth,": "8th,",
+  "nineteen oh two,": "1902,"
+ }
+}

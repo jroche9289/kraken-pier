@@ -1,0 +1,27 @@
+{
+ "id": "atm",
+ "bed": "room",
+ "series": "How it works",
+ "title": "The one thing an ATM is scared of",
+ "caption": "Somewhere in there is a box of money it didn't trust. 💵 #howthingswork #atm #engineering #learnontiktok",
+ "lines": [
+  "Your ATM is scared of one thing. Two bills, stuck together.",
+  "Behind that slot is a safe, with the cash stacked in separate cassettes.",
+  "Ask for sixty, and it peels bills off a stack, one at a time.",
+  "But paper sticks. So every bill gets squeezed between rollers, and measured.",
+  "One bill nudges the sensor a tiny amount. Two bills nudge it twice as much.",
+  "Too thick? It doesn't try to peel them apart. It drops them in a reject bin, and picks again.",
+  "So part of that whirring is the machine checking its own work.",
+  "And somewhere inside, there's a little box of money it didn't trust."
+ ],
+ "shots": [
+  "Cash shoots at the camera. Freeze on two bills that are really one lump.",
+  "The front swings off. Cutaway of the safe and its drawers.",
+  "Close on rollers lifting a single bill. Then another.",
+  "The bill's-eye view, riding into the rollers.",
+  "Split screen: small nudge, big nudge. The big one flashes red.",
+  "A flap flips. The pair falls into a dark box.",
+  "Pull back outside. Hand waiting at the slot.",
+  "Hold on the reject bin, a few lonely bills inside."
+ ]
+}
