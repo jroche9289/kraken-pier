@@ -1,0 +1,19 @@
+{
+ "id": "pick",
+ "bed": "room",
+ "series": "How it works",
+ "title": "How a lock pick cheats",
+ "caption": "The best lock isn't the strongest one. 🔓 Only ever pick locks you own. #howthingswork #locks #engineering #learnontiktok",
+ "pin": "Did you know locks could lie? What should I open up next?",
+ "lines": [
+  "There's no key in this lock. And it's about to open.",
+  "Last time: five pins, and every split has to line up with the edge of the barrel, or nothing turns.",
+  "But here's the flaw. The holes for those pins are never drilled in a perfectly straight line.",
+  "So twist the barrel, just slightly, and the pins don't all jam together. One jams first.",
+  "Lift that one with a pick. When its split reaches the edge, click. The barrel moves a hair, and the top pin lands on a tiny ledge.",
+  "It's stuck up there. So now a different pin is the one that's jammed. Lift that. Then the next.",
+  "A key solves all five at once. A pick solves them one at a time.",
+  "So some locks fight back. Their pins are shaped like spools, and they catch halfway. It feels like a click. It's a trap.",
+  "Which means the best lock isn't the strongest one. It's the best liar."
+ ]
+}
