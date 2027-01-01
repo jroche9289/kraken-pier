@@ -24,6 +24,10 @@ FX = {
  "bell": lambda: tone(4, [(196, .4, 1.6), (392, .3, 1.1), (466, .22, .9), (588, .18, .7), (784, .2, .6), (1180, .08, .3)]),
  "hiss": lambda: bp(noise(1.8), 3000, 9000)*np.sin(np.pi*T(1.8)/1.8)*.25,
  "crack": lambda: sum(np.pad(bp(noise(.12), 1500, 11000)*np.exp(-T(.12)/.012)*a, (int(s*SR), int((.5-s)*SR)))[:int(.6*SR)] for s, a in [(0, 1.2), (.05, .7), (.11, .9), (.2, .4), (.31, .3)]),
+ "boom": lambda: bp(noise(3.2), 28, 140)*np.exp(-T(3.2)/.55)*5 + bp(noise(3.2), 140, 900)*np.exp(-T(3.2)/.16)*1.6 + bp(noise(3.2), 60, 400)*np.exp(-T(3.2)/1.1)*.5,
+ "thump": lambda: tone(.9, [(58, 1.6, .16), (96, .7, .08)]) + bp(noise(.9), 80, 1600)*np.exp(-T(.9)/.07)*1.5,
+ "fizz": lambda: bp(noise(1.2), 2500, 10000)*(.5+.5*np.repeat(rng.random(240), 240)[:int(1.2*SR)])*np.exp(-T(1.2)/.6)*.5,
+ "crackle": lambda: sum(np.pad(bp(noise(.05), 1800, 11000)*np.exp(-T(.05)/.006)*rng.uniform(.2, .7), (i, int(1.6*SR)-i-int(.05*SR))) for i in rng.integers(0, int(1.5*SR), 46)),
  "swish": swish, "rumble": rumble}
 v, sr = sf.read(f"{B}/{e}.wav"); v = resample_poly(v, SR, sr); n = len(v)
 meta = json.load(open(f"{B}/{e}.sfx.json")); fx = np.zeros(n+SR*5)
